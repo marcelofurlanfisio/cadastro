@@ -224,6 +224,7 @@ footer.register-deep{--text-accent:var(--c-clay-300);--text-link:var(--c-clay-30
 .curso.destaque{border-color:var(--c-clay-300)}
 .curso .badge{background:rgba(224,164,132,.16);color:var(--c-clay-300)}
 .curso .badge.neutro{background:rgba(255,255,255,.08);color:var(--c-navy-100)}
+.curso .badge.aberta{background:var(--c-success-100);color:var(--c-success-700)}
 .curso h3{font-size:var(--fs-h3)}
 .curso p{font-size:var(--fs-body-sm)}
 .curso p b{color:var(--text-heading);font-weight:600}
@@ -637,7 +638,7 @@ const GALERIA = Array.from({length:15}, (_, i) => {
    "link" leva à página do curso. Sem link, o botão leva ao formulário desta página
    e marca a caixinha "interesse". */
 const CURSOS = [
-  {titulo:"Liberação Miofascial com evidência", resumo:"80% prático, supervisionado na maca. Cervical, lombar e pelve, membro inferior e antebraço.<span class=\"mod\"><b>Sábado · 8h às 18h</b><small>27 de fevereiro de 2027</small></span>", datas:["2027-02-27"], quando:"", meta:["UniMetrocamp · Campinas, SP"], selo:"Lista de espera aberta", link:"https://marcelofurlanfisio.github.io/curso_liberacao_miofascial/", botao:"Ver o curso"},
+  {titulo:"Liberação Miofascial com Evidência", resumo:"80% prático, supervisionado na maca. Cervical, lombar e pelve, membro inferior e antebraço.<span class=\"mod\"><b>Sábado · 8h às 18h</b><small>27 de fevereiro de 2027</small></span>", datas:["2027-02-27"], quando:"", meta:["UniMetrocamp · Campinas, SP"], selo:"Inscrições abertas", seloClasse:"aberta", link:"https://marcelofurlanfisio.github.io/curso_liberacao_miofascial/", botao:"Ver o curso"},
   {titulo:"Terapia Manual Moderna", resumo:"Formação em dois módulos.<span class=\"mod\"><b>Módulo 01 · Coluna Vertebral</b><small>22 e 23 de maio de 2027</small></span><span class=\"mod\"><b>Módulo 02 · Membros &amp; ATM</b><small>29 e 30 de maio de 2027</small></span>", datas:["2027-05-22","2027-05-23","2027-05-29","2027-05-30"], quando:"", meta:["UniMetrocamp · Campinas, SP"], selo:"Lista de espera aberta", link:"https://marcelofurlanfisio.github.io/curso_terapia_manual_moderna/", botao:"Ver o curso"},
   {titulo:"Mobilização Neural", resumo:"Testes neurodinâmicos e técnicas de mobilização neural integradas à terapia manual, com revisão no laboratório de anatomia.<span class=\"mod\"><b>Sábado e domingo · 16h</b><small>06 e 07 de novembro de 2027</small></span>", datas:["2027-11-06","2027-11-07"], quando:"", meta:["UniMetrocamp · Campinas, SP"], selo:"Lista de espera aberta", link:"https://marcelofurlanfisio.github.io/curso_mobilizacao_neural/", botao:"Ver o curso"}
 ];
@@ -658,7 +659,7 @@ const CURSOS = [
     c.datas.forEach(d => (mapa[d] = mapa[d] || []).push(i));
     const el = document.createElement('article');
     el.className = 'curso'; el.id = 'curso-' + i;
-    el.innerHTML = '<span class="badge' + (c.datas.length ? '' : ' neutro') + '">' + c.selo + '</span>' +
+    el.innerHTML = '<span class="badge' + (c.datas.length ? '' : ' neutro') + (c.seloClasse ? ' ' + c.seloClasse : '') + '">' + c.selo + '</span>' +
       '<h3>' + c.titulo + '</h3><p>' + c.resumo + '</p>' +
       '<div class="metaline">' + (c.quando === '' ? '' : '<span>' + (c.quando || fmtDatas(c.datas)) + '</span>') + c.meta.map(m => '<span>' + m + '</span>').join('') + '</div>' +
       (c.link ? '<a class="acao" href="' + c.link + '">' + c.botao + '</a>' : '<button class="acao" type="button">' + c.botao + '</button>');
